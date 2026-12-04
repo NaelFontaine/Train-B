@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.machineFile org.eventb.core.configuration="org.eventb.core.fwd" version="5">
+    <org.eventb.core.event name="'" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="INITIALISATION">
+        <org.eventb.core.action name="'" org.eventb.core.assignment="trainDansArret ≔ ∅" org.eventb.core.label="act1"/>
+        <org.eventb.core.action name="(" org.eventb.core.assignment="trains ≔ ∅" org.eventb.core.label="act2"/>
+    </org.eventb.core.event>
+    <org.eventb.core.seesContext name="(" org.eventb.core.target="S_Ctx_0"/>
+    <org.eventb.core.variable name=")" org.eventb.core.identifier="trains"/>
+    <org.eventb.core.invariant name="*" org.eventb.core.label="inv1" org.eventb.core.predicate="trains ⊆ TRAINS"/>
+    <org.eventb.core.event name="." org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="mettreEnService">
+        <org.eventb.core.guard name="'" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∈ TRAINS ∖ trains"/>
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="train"/>
+        <org.eventb.core.action name=")" org.eventb.core.assignment="trains ≔ trains ∪ {train}" org.eventb.core.label="act1"/>
+        <org.eventb.core.action name="*" org.eventb.core.assignment="trainDansArret(train) ≔ arret" org.eventb.core.label="act2"/>
+        <org.eventb.core.parameter name="+" org.eventb.core.identifier="arret"/>
+        <org.eventb.core.guard name="," org.eventb.core.label="grd2" org.eventb.core.predicate="arret ∈ ARRETS"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="+" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="entrerArret">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="train"/>
+        <org.eventb.core.guard name="(" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∈ trains ∖ dom(trainDansArret)"/>
+        <org.eventb.core.action name=")" org.eventb.core.assignment="trainDansArret(train) ≔ arret" org.eventb.core.label="act1"/>
+        <org.eventb.core.parameter name="*" org.eventb.core.identifier="arret"/>
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd2" org.eventb.core.predicate="arret ∈ ARRETS"/>
+    </org.eventb.core.event>
+    <org.eventb.core.variable name="," org.eventb.core.identifier="trainDansArret"/>
+    <org.eventb.core.invariant name="-" org.eventb.core.label="inv2" org.eventb.core.predicate="trainDansArret ∈ trains ⇸ ARRETS"/>
+    <org.eventb.core.event name="/" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="sortirArret">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="train"/>
+        <org.eventb.core.guard name="(" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∈ dom(trainDansArret)"/>
+        <org.eventb.core.action name=")" org.eventb.core.assignment="trainDansArret ≔ {train} ⩤ trainDansArret" org.eventb.core.label="act1"/>
+    </org.eventb.core.event>
+</org.eventb.core.machineFile>

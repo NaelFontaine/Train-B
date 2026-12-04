@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="18">
+    <org.eventb.core.poPredicateSet name="CTXHYP" org.eventb.core.poStamp="1">
+        <org.eventb.core.poIdentifier name="ARRETS" org.eventb.core.type="ℙ(ARRETS)"/>
+        <org.eventb.core.poIdentifier name="TRAINS" org.eventb.core.type="ℙ(TRAINS)"/>
+        <org.eventb.core.poPredicate name="TRAINT" org.eventb.core.predicate="finite(TRAINS)" org.eventb.core.source="/Trains/S_Ctx_0.buc|org.eventb.core.contextFile#S_Ctx_0|org.eventb.core.axiom#)"/>
+        <org.eventb.core.poPredicate name="TRAINU" org.eventb.core.predicate="finite(ARRETS)" org.eventb.core.source="/Trains/S_Ctx_0.buc|org.eventb.core.contextFile#S_Ctx_0|org.eventb.core.axiom#*"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.parentSet="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="8">
+        <org.eventb.core.poIdentifier name="trainDansArret" org.eventb.core.type="ℙ(TRAINS×ARRETS)"/>
+        <org.eventb.core.poIdentifier name="trains" org.eventb.core.type="ℙ(TRAINS)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="INITIALISATION/inv2/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="14">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#EVTALLHYPtrainDansArreu"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="(∅ ⦂ ℙ(TRAINS×ARRETS))∈(∅ ⦂ ℙ(TRAINS)) ⇸ ARRETS" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.invariant#-"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.event#'"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.invariant#-"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poSequent#INITIALISATION\/inv2\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTtrainDansArreu" org.eventb.core.parentSet="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="8">
+        <org.eventb.core.poIdentifier name="trains'" org.eventb.core.type="ℙ(TRAINS)"/>
+        <org.eventb.core.poIdentifier name="trainDansArret'" org.eventb.core.type="ℙ(TRAINS×ARRETS)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPtrainDansArreu" org.eventb.core.parentSet="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#EVTIDENTtrainDansArreu" org.eventb.core.poStamp="8"/>
+    <org.eventb.core.poSequent name="mettreEnService/inv2/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="15">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#EVTALLHYPtrainDansArrev"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="trainDansArret{train ↦ arret}∈trains∪{train} ⇸ ARRETS" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.invariant#-"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.event#."/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.invariant#-"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poSequent#mettreEnService\/inv2\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTtrainDansArrev" org.eventb.core.parentSet="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="15">
+        <org.eventb.core.poIdentifier name="trains'" org.eventb.core.type="ℙ(TRAINS)"/>
+        <org.eventb.core.poIdentifier name="arret" org.eventb.core.type="ARRETS"/>
+        <org.eventb.core.poIdentifier name="trainDansArret'" org.eventb.core.type="ℙ(TRAINS×ARRETS)"/>
+        <org.eventb.core.poIdentifier name="train" org.eventb.core.type="TRAINS"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPtrainDansArrev" org.eventb.core.parentSet="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#EVTIDENTtrainDansArrev" org.eventb.core.poStamp="15">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="train∈TRAINS ∖ trains" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.event#.|org.eventb.core.guard#'"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="arret∈ARRETS" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.event#.|org.eventb.core.guard#,"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="entrerArret/inv2/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="18">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#EVTALLHYPtrainDansArrew"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="trainDansArret{train ↦ arret}∈trains ⇸ ARRETS" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.invariant#-"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.event#+"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.invariant#-"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poSequent#entrerArret\/inv2\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTtrainDansArrew" org.eventb.core.parentSet="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="14">
+        <org.eventb.core.poIdentifier name="arret" org.eventb.core.type="ARRETS"/>
+        <org.eventb.core.poIdentifier name="trainDansArret'" org.eventb.core.type="ℙ(TRAINS×ARRETS)"/>
+        <org.eventb.core.poIdentifier name="train" org.eventb.core.type="TRAINS"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPtrainDansArrew" org.eventb.core.parentSet="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#EVTIDENTtrainDansArrew" org.eventb.core.poStamp="18">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="train∈trains ∖ dom(trainDansArret)" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.event#+|org.eventb.core.guard#("/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="arret∈ARRETS" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.event#+|org.eventb.core.guard#+"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="sortirArret/inv2/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  preservation" org.eventb.core.poStamp="17">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#EVTALLHYPtrainDansArrex"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="{train} ⩤ trainDansArret∈trains ⇸ ARRETS" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.invariant#-"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.event#\/"/>
+        <org.eventb.core.poSource name="SEQHYS" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.invariant#-"/>
+        <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poSelHintSnd="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poSequent#sortirArret\/inv2\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
+        <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="EVTIDENTtrainDansArrex" org.eventb.core.parentSet="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="trainDansArret'" org.eventb.core.type="ℙ(TRAINS×ARRETS)"/>
+        <org.eventb.core.poIdentifier name="train" org.eventb.core.type="TRAINS"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPtrainDansArrex" org.eventb.core.parentSet="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#EVTIDENTtrainDansArrex" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="train∈dom(trainDansArret)" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.event#\/|org.eventb.core.guard#("/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/Trains/S_Mch_0.bpo|org.eventb.core.poFile#S_Mch_0|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="14">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="trains⊆TRAINS" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.invariant#*"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="trainDansArret∈trains ⇸ ARRETS" org.eventb.core.source="/Trains/S_Mch_0.bum|org.eventb.core.machineFile#S_Mch_0|org.eventb.core.invariant#-"/>
+    </org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>

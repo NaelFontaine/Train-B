@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="5">
+    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.poStamp="3">
+        <org.eventb.core.poIdentifier name="ARRETS" org.eventb.core.type="ℙ(ARRETS)"/>
+        <org.eventb.core.poIdentifier name="TRAINS" org.eventb.core.type="ℙ(TRAINS)"/>
+        <org.eventb.core.poPredicate name="TRAINT" org.eventb.core.predicate="finite(TRAINS)" org.eventb.core.source="/Trains/S_Ctx_0.buc|org.eventb.core.contextFile#S_Ctx_0|org.eventb.core.axiom#)"/>
+        <org.eventb.core.poPredicate name="TRAINU" org.eventb.core.predicate="finite(ARRETS)" org.eventb.core.source="/Trains/S_Ctx_0.buc|org.eventb.core.contextFile#S_Ctx_0|org.eventb.core.axiom#*"/>
+        <org.eventb.core.poIdentifier name="VOIES" org.eventb.core.type="ℙ(VOIES)"/>
+        <org.eventb.core.poIdentifier name="Reseau" org.eventb.core.type="ℙ(VOIES×VOIES)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/Trains/S_Ctx_2.bpo|org.eventb.core.poFile#S_Ctx_2|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="5">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="Reseau∈VOIES ↔ VOIES" org.eventb.core.source="/Trains/S_Ctx_2.buc|org.eventb.core.contextFile#S_Ctx_2|org.eventb.core.axiom#*"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="∀v1⦂VOIES,v2⦂VOIES·v1 ↦ v2∈Reseau⇒v2 ↦ v1∉Reseau" org.eventb.core.source="/Trains/S_Ctx_2.buc|org.eventb.core.contextFile#S_Ctx_2|org.eventb.core.axiom#+"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="∀v⦂VOIES·v ↦ v∉Reseau" org.eventb.core.source="/Trains/S_Ctx_2.buc|org.eventb.core.contextFile#S_Ctx_2|org.eventb.core.axiom#,"/>
+    </org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>

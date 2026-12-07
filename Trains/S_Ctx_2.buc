@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.contextFile org.eventb.core.configuration="org.eventb.core.fwd;de.prob.symbolic.ctxBase" version="3">
+    <org.eventb.core.extendsContext name="'" org.eventb.core.target="S_Ctx_0"/>
+    <org.eventb.core.carrierSet name="(" org.eventb.core.identifier="VOIES"/>
+    <org.eventb.core.constant de.prob.symbolic.symbolicAttribute="false" name=")" org.eventb.core.comment="Attention, le réseau n'est pas ENCORE connexe" org.eventb.core.identifier="Reseau"/>
+    <org.eventb.core.axiom name="*" org.eventb.core.label="axm1" org.eventb.core.predicate="Reseau ∈ VOIES ↔  VOIES"/>
+    <org.eventb.core.axiom name="+" org.eventb.core.label="axm2" org.eventb.core.predicate="∀ v1, v2·v1 ↦ v2 ∈ Reseau ⇒ v2 ↦ v1 ∉ Reseau  "/>
+    <org.eventb.core.axiom name="," org.eventb.core.label="axm3" org.eventb.core.predicate="∀ v· v ↦ v ∉ Reseau"/>
+</org.eventb.core.contextFile>

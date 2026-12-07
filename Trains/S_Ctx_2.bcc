@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.scContextFile org.eventb.core.accurate="true" org.eventb.core.configuration="org.eventb.core.fwd;de.prob.symbolic.ctxBase">
+    <org.eventb.core.scExtendsContext name="'" org.eventb.core.scTarget="/Trains/S_Ctx_0.bcc|org.eventb.core.scContextFile#S_Ctx_0" org.eventb.core.source="/Trains/S_Ctx_2.buc|org.eventb.core.contextFile#S_Ctx_2|org.eventb.core.extendsContext#'"/>
+    <org.eventb.core.scInternalContext name="S_Ctx_0">
+        <org.eventb.core.scAxiom name="'" org.eventb.core.label="axm1" org.eventb.core.predicate="finite(TRAINS)" org.eventb.core.source="/Trains/S_Ctx_0.buc|org.eventb.core.contextFile#S_Ctx_0|org.eventb.core.axiom#)" org.eventb.core.theorem="false"/>
+        <org.eventb.core.scAxiom name="(" org.eventb.core.label="axm2" org.eventb.core.predicate="finite(ARRETS)" org.eventb.core.source="/Trains/S_Ctx_0.buc|org.eventb.core.contextFile#S_Ctx_0|org.eventb.core.axiom#*" org.eventb.core.theorem="false"/>
+        <org.eventb.core.scCarrierSet name="ARRETS" org.eventb.core.source="/Trains/S_Ctx_0.buc|org.eventb.core.contextFile#S_Ctx_0|org.eventb.core.carrierSet#(" org.eventb.core.type="ℙ(ARRETS)"/>
+        <org.eventb.core.scCarrierSet name="TRAINS" org.eventb.core.source="/Trains/S_Ctx_0.buc|org.eventb.core.contextFile#S_Ctx_0|org.eventb.core.carrierSet#'" org.eventb.core.type="ℙ(TRAINS)"/>
+    </org.eventb.core.scInternalContext>
+    <org.eventb.core.scAxiom name="S_Ctx_1" org.eventb.core.label="axm1" org.eventb.core.predicate="Reseau∈VOIES ↔ VOIES" org.eventb.core.source="/Trains/S_Ctx_2.buc|org.eventb.core.contextFile#S_Ctx_2|org.eventb.core.axiom#*" org.eventb.core.theorem="false"/>
+    <org.eventb.core.scAxiom name="S_Ctx_2" org.eventb.core.label="axm2" org.eventb.core.predicate="∀v1⦂VOIES,v2⦂VOIES·v1 ↦ v2∈Reseau⇒v2 ↦ v1∉Reseau" org.eventb.core.source="/Trains/S_Ctx_2.buc|org.eventb.core.contextFile#S_Ctx_2|org.eventb.core.axiom#+" org.eventb.core.theorem="false"/>
+    <org.eventb.core.scAxiom name="S_Ctx_3" org.eventb.core.label="axm3" org.eventb.core.predicate="∀v⦂VOIES·v ↦ v∉Reseau" org.eventb.core.source="/Trains/S_Ctx_2.buc|org.eventb.core.contextFile#S_Ctx_2|org.eventb.core.axiom#," org.eventb.core.theorem="false"/>
+    <org.eventb.core.scCarrierSet name="VOIES" org.eventb.core.source="/Trains/S_Ctx_2.buc|org.eventb.core.contextFile#S_Ctx_2|org.eventb.core.carrierSet#(" org.eventb.core.type="ℙ(VOIES)"/>
+    <org.eventb.core.scConstant de.prob.symbolic.symbolicAttribute="false" name="Reseau" org.eventb.core.source="/Trains/S_Ctx_2.buc|org.eventb.core.contextFile#S_Ctx_2|org.eventb.core.constant#)" org.eventb.core.type="ℙ(VOIES×VOIES)"/>
+</org.eventb.core.scContextFile>

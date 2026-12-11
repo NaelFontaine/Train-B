@@ -7,34 +7,39 @@
     <org.eventb.core.variable name="0" org.eventb.core.identifier="enTransitVers"/>
     <org.eventb.core.event name="1" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="INITIALISATION">
         <org.eventb.core.action name="'" org.eventb.core.assignment="trainDansVoie ≔ ∅" org.eventb.core.label="act4"/>
-        <org.eventb.core.action name="(" org.eventb.core.assignment="voieDeSortie ≔ ∅" org.eventb.core.label="act5"/>
-        <org.eventb.core.action name=")" org.eventb.core.assignment="voieDEntree ≔ ∅" org.eventb.core.label="act6"/>
     </org.eventb.core.event>
     <org.eventb.core.event name="2" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="mettreEnService">
         <org.eventb.core.refinesEvent name="'" org.eventb.core.target="mettreEnService"/>
+        <org.eventb.core.action name="(" org.eventb.core.assignment="trainDansVoie(train) ≔ ∅" org.eventb.core.label="act3"/>
     </org.eventb.core.event>
     <org.eventb.core.event name="3" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="entrerArret">
         <org.eventb.core.refinesEvent name="'" org.eventb.core.target="entrerArret"/>
-        <org.eventb.core.action name="(" org.eventb.core.assignment="trainDansVoie ≔ {train} ⩤ trainDansVoie " org.eventb.core.label="act3"/>
-        <org.eventb.core.guard name=")" org.eventb.core.label="grd2" org.eventb.core.predicate="trainDansVoie(train) = voieDEntree(enTransitVers(train))"/>
+        <org.eventb.core.guard name=")" org.eventb.core.comment="il faudra être dans le dernier tronçon" org.eventb.core.label="grd2" org.eventb.core.predicate=" voieDEntree(enTransitVers(train)) ∈ trainDansVoie(train)"/>
     </org.eventb.core.event>
     <org.eventb.core.event name="4" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="partirVers">
         <org.eventb.core.refinesEvent name="'" org.eventb.core.target="partirVers"/>
-        <org.eventb.core.action name="(" org.eventb.core.assignment="trainDansVoie(train) ≔ voieDeSortie(trainDansArret(train))" org.eventb.core.label="act3"/>
+        <org.eventb.core.action name="(" org.eventb.core.assignment="trainDansVoie(train) ≔ trainDansVoie(train) ∪ {voieDeSortie(trainDansArret(train))}" org.eventb.core.label="act3"/>
+        <org.eventb.core.guard name=")" org.eventb.core.label="grd4" org.eventb.core.predicate="trainDansVoie(train) = ∅"/>
     </org.eventb.core.event>
-    <org.eventb.core.invariant name="5" org.eventb.core.label="inv1" org.eventb.core.predicate="trainDansVoie ∈ dom(enTransitVers)  → VOIES"/>
+    <org.eventb.core.invariant name="5" org.eventb.core.label="inv1" org.eventb.core.predicate="trainDansVoie ∈ trains → ℙ(VOIES)"/>
     <org.eventb.core.variable name="6" org.eventb.core.identifier="trainDansVoie"/>
-    <org.eventb.core.event name="7" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="changerVoie">
+    <org.eventb.core.event name="7" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="entrerVoie">
         <org.eventb.core.parameter name="'" org.eventb.core.identifier="train"/>
         <org.eventb.core.parameter name="(" org.eventb.core.identifier="nouvelleVoie"/>
-        <org.eventb.core.guard name=")" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∈ dom(trainDansVoie)"/>
-        <org.eventb.core.guard name="*" org.eventb.core.label="grd2" org.eventb.core.predicate="nouvelleVoie ∈ VOIES"/>
-        <org.eventb.core.guard name="+" org.eventb.core.label="grd3" org.eventb.core.predicate="trainDansVoie(train) ↦ nouvelleVoie ∈ Reseau"/>
-        <org.eventb.core.action name="," org.eventb.core.assignment="trainDansVoie(train) ≔ nouvelleVoie" org.eventb.core.label="act1"/>
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∈ trains"/>
+        <org.eventb.core.action name="," org.eventb.core.assignment="trainDansVoie(train) ≔ trainDansVoie(train) ∪ {nouvelleVoie}" org.eventb.core.label="act1"/>
+        <org.eventb.core.guard name="." org.eventb.core.label="grd2" org.eventb.core.predicate="card(trainDansVoie(train)) = 1"/>
+        <org.eventb.core.guard name="-" org.eventb.core.label="grd3" org.eventb.core.predicate="∀ v·v∈ trainDansVoie(train) ⇒ v ↦ nouvelleVoie ∈ Reseau"/>
     </org.eventb.core.event>
-    <org.eventb.core.variable name="8" org.eventb.core.identifier="voieDeSortie"/>
-    <org.eventb.core.variable name="9" org.eventb.core.identifier="voieDEntree"/>
-    <org.eventb.core.invariant name=";" org.eventb.core.comment="ATTENTION !!!!!!!!!!!!!! il faut les définirs dans le contexte" org.eventb.core.label="inv2" org.eventb.core.predicate="voieDeSortie ∈ ARRETS → VOIES"/>
-    <org.eventb.core.invariant name=":" org.eventb.core.comment="ATTENTION !!!!!!!!!!!!!! il faut les définirs dans le contexte" org.eventb.core.label="inv3" org.eventb.core.predicate="voieDEntree ∈ ARRETS → VOIES"/>
-    <org.eventb.core.invariant name="=" org.eventb.core.label="inv4" org.eventb.core.predicate="∀ a·voieDeSortie(a) ≠ voieDEntree(a) "/>
+    <org.eventb.core.invariant name="8" org.eventb.core.label="inv2" org.eventb.core.predicate="∀ t·t∈trains ⇒ card(trainDansVoie(t)) ≤ 2"/>
+    <org.eventb.core.event name="9" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="sortirVoie">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="train"/>
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="ancienneVoie"/>
+        <org.eventb.core.guard name=")" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∈ trains"/>
+        <org.eventb.core.guard name="-" org.eventb.core.label="grd4" org.eventb.core.predicate="ancienneVoie ∈ trainDansVoie(train) "/>
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd2" org.eventb.core.predicate="card(trainDansVoie(train)) &gt; 0 "/>
+        <org.eventb.core.guard name="*" org.eventb.core.label="grd3" org.eventb.core.predicate="card(trainDansVoie(train)) = 2 ⇒ (∃ v·v∈trainDansVoie(train) ∧ ancienneVoie ↦ v ∈ Reseau)"/>
+        <org.eventb.core.action name="," org.eventb.core.assignment="trainDansVoie(train) ≔ trainDansVoie(train)∖{ancienneVoie}" org.eventb.core.label="act1"/>
+    </org.eventb.core.event>
+    <org.eventb.core.invariant name=":" org.eventb.core.label="inv3" org.eventb.core.predicate="∀ t·((t∈trains ∧ card(trainDansVoie(t)) = 2) ⇒ &#10;    &#9;(∀ v1,v2· (v1∈ trainDansVoie(t) ∧ v2 ∈ trainDansVoie(t) ∧ v1 ≠ v2) ⇒ &#10;&#9;&#9;(v1 ↦ v2 ∈ Reseau ∨ v2 ↦ v1 ∈ Reseau))) "/>
 </org.eventb.core.machineFile>

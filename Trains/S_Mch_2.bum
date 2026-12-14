@@ -41,5 +41,5 @@
         <org.eventb.core.guard name="*" org.eventb.core.label="grd3" org.eventb.core.predicate="card(trainDansVoie(train)) = 2 ⇒ (∃ v·v∈trainDansVoie(train) ∧ ancienneVoie ↦ v ∈ Reseau)"/>
         <org.eventb.core.action name="," org.eventb.core.assignment="trainDansVoie(train) ≔ trainDansVoie(train)∖{ancienneVoie}" org.eventb.core.label="act1"/>
     </org.eventb.core.event>
-    <org.eventb.core.invariant name=":" org.eventb.core.label="inv3" org.eventb.core.predicate="∀ t·((t∈trains ∧ card(trainDansVoie(t)) = 2) ⇒ &#10;    &#9;(∀ v1,v2· (v1∈ trainDansVoie(t) ∧ v2 ∈ trainDansVoie(t) ∧ v1 ≠ v2) ⇒ &#10;&#9;&#9;(v1 ↦ v2 ∈ Reseau ∨ v2 ↦ v1 ∈ Reseau))) "/>
+    <org.eventb.core.invariant name=":" org.eventb.core.label="inv3" org.eventb.core.predicate="∀ t, v1,v2· t∈trains ∧ v1∈ trainDansVoie(t) ∧ v2 ∈ trainDansVoie(t) ∧ v1 ≠ v2 ⇒ &#10;&#9;&#9;v1 ↦ v2 ∈ Reseau ∨ v2 ↦ v1 ∈ Reseau"/>
 </org.eventb.core.machineFile>

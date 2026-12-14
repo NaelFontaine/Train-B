@@ -103,6 +103,7 @@
             <org.eventb.core.prIdent name="a" org.eventb.core.type="ARRETS"/>
         </org.eventb.core.prPred>
         <org.eventb.core.prPred name="p14" org.eventb.core.predicate="∀a⦂ARRETS·a∈dom(voieDEntree)"/>
+        <org.eventb.core.prPred name="p1" org.eventb.core.predicate="voieDEntree∈ARRETS ↣ VOIES"/>
         <org.eventb.core.prPred name="p3" org.eventb.core.predicate="∀v1⦂VOIES,v2⦂VOIES·v1 ↦ v2∈Reseau⇒v2 ↦ v1∉Reseau">
             <org.eventb.core.prIdent name="Reseau" org.eventb.core.type="ℙ(VOIES×VOIES)"/>
         </org.eventb.core.prPred>
@@ -110,7 +111,6 @@
         <org.eventb.core.prPred name="p4" org.eventb.core.predicate="∀v1⦂VOIES,v2⦂VOIES·v1 ↦ v2∈Reseau⇒¬v2 ↦ v1∈Reseau">
             <org.eventb.core.prIdent name="Reseau" org.eventb.core.type="ℙ(VOIES×VOIES)"/>
         </org.eventb.core.prPred>
-        <org.eventb.core.prPred name="p1" org.eventb.core.predicate="voieDEntree∈ARRETS → VOIES"/>
         <org.eventb.core.prPred name="p6" org.eventb.core.predicate="∀v⦂VOIES·¬v ↦ v∈Reseau">
             <org.eventb.core.prIdent name="Reseau" org.eventb.core.type="ℙ(VOIES×VOIES)"/>
         </org.eventb.core.prPred>
@@ -131,10 +131,10 @@
         <org.eventb.core.prExpr name="e0" org.eventb.core.expression="ARRETS"/>
         <org.eventb.core.prReas name="r4" org.eventb.core.prRID="org.eventb.core.seqprover.totalDom:2"/>
         <org.eventb.core.prReas name="r3" org.eventb.core.prRID="org.eventb.core.seqprover.allI"/>
-        <org.eventb.core.prReas name="r0" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
+        <org.eventb.core.prReas name="r6" org.eventb.core.prRID="org.eventb.core.seqprover.isFunGoal"/>
         <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.conj:0"/>
         <org.eventb.core.prReas name="r5" org.eventb.core.prRID="org.eventb.core.seqprover.trueGoal"/>
         <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.typeRewrites:1"/>
-        <org.eventb.core.prReas name="r6" org.eventb.core.prRID="org.eventb.core.seqprover.isFunGoal"/>
+        <org.eventb.core.prReas name="r0" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
     </org.eventb.core.prProof>
 </org.eventb.core.prFile>

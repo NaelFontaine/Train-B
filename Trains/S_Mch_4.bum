@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <org.eventb.core.machineFile org.eventb.core.configuration="org.eventb.core.fwd" version="5">
     <org.eventb.core.refinesMachine name="'" org.eventb.core.target="S_Mch_3"/>
-    <org.eventb.core.seesContext name="(" org.eventb.core.target="S_Ctx_4"/>
+    <org.eventb.core.seesContext name="(" org.eventb.core.target="S_Ctx_2"/>
     <org.eventb.core.variable name=")" org.eventb.core.identifier="trains"/>
     <org.eventb.core.variable name="," org.eventb.core.identifier="trainDansArret"/>
     <org.eventb.core.variable name="0" org.eventb.core.identifier="enTransitVers"/>
@@ -42,15 +42,19 @@
         <org.eventb.core.refinesEvent name="'" org.eventb.core.target="entrerQueue"/>
     </org.eventb.core.event>
     <org.eventb.core.variable name="J" org.eventb.core.identifier="routes"/>
-    <org.eventb.core.invariant name="K" org.eventb.core.label="inv1" org.eventb.core.predicate="routes ∈ trains → ROUTES"/>
-    <org.eventb.core.invariant name="M" org.eventb.core.label="inv3" org.eventb.core.predicate="∀t· t ∈ dom(teteDansVoie) ∧ routes(t) ≠ ∅  ⇒ dom(routes(t)) ∖ ran(routes(t)) = {teteDansVoie(t)}"/>
-    <org.eventb.core.invariant name="N" org.eventb.core.label="inv4" org.eventb.core.predicate="∀t· t ∈ dom(trainDansArret) ⇒ routes(t) = ∅"/>
+    <org.eventb.core.invariant name="K" org.eventb.core.label="inv1" org.eventb.core.predicate="routes ∈ trains → (VOIES ⤔ VOIES)"/>
+    <org.eventb.core.invariant name="M" org.eventb.core.label="inv2" org.eventb.core.predicate="∀t· t ∈ trains ⇒ routes(t) ⊆ Reseau"/>
+    <org.eventb.core.invariant name="N" org.eventb.core.comment="Routes continues commençant par teteDansVoie(t) " org.eventb.core.label="inv3" org.eventb.core.predicate="∀t· t ∈ dom(teteDansVoie) ∧ routes(t) ≠ ∅ ⇒ dom(routes(t)) ∖ ran(routes(t)) = {teteDansVoie(t)}"/>
     <org.eventb.core.event name="O" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="assignerRoute">
         <org.eventb.core.guard name="'" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∈ dom(teteDansVoie)"/>
         <org.eventb.core.parameter name="(" org.eventb.core.identifier="train"/>
         <org.eventb.core.action name=")" org.eventb.core.assignment="routes(train) ≔ nouvelleRoute" org.eventb.core.label="act1"/>
         <org.eventb.core.parameter name="*" org.eventb.core.identifier="nouvelleRoute"/>
-        <org.eventb.core.guard name="+" org.eventb.core.label="grd2" org.eventb.core.predicate="nouvelleRoute ∈ ROUTES"/>
-        <org.eventb.core.guard name="," org.eventb.core.label="grd3" org.eventb.core.predicate="dom(nouvelleRoute) ∖ ran(nouvelleRoute) = {teteDansVoie(train)}"/>
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd2" org.eventb.core.predicate="nouvelleRoute ∈ VOIES ⤔ VOIES"/>
+        <org.eventb.core.guard name="," org.eventb.core.comment="Routes continues commençant par teteDansVoie(t) " org.eventb.core.label="grd3" org.eventb.core.predicate="dom(nouvelleRoute) ∖ ran(nouvelleRoute) = {teteDansVoie(train)}"/>
+        <org.eventb.core.guard name="-" org.eventb.core.comment="Route dans le réseau" org.eventb.core.label="grd4" org.eventb.core.predicate="nouvelleRoute ⊆ Reseau"/>
+        <org.eventb.core.guard name="." org.eventb.core.comment="Route acyclique" org.eventb.core.label="grd5" org.eventb.core.predicate="∀S· S ⊆ dom(nouvelleRoute) ∧ S ≠ ∅ ⇒ nouvelleRoute[S] ⊈ S"/>
     </org.eventb.core.event>
+    <org.eventb.core.invariant name="P" org.eventb.core.comment="Routes acycliques" org.eventb.core.label="inv4" org.eventb.core.predicate="∀t,S· t ∈ trains ∧ S ⊆ dom(routes(t)) ∧ S ≠ ∅ ⇒ routes(t)[S] ⊈ S"/>
+    <org.eventb.core.invariant name="Q" org.eventb.core.label="inv5" org.eventb.core.predicate="∀t· t ∈ dom(trainDansArret) ⇒ routes(t) = ∅"/>
 </org.eventb.core.machineFile>

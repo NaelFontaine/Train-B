@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.contextFile org.eventb.core.configuration="org.eventb.core.fwd;de.prob.symbolic.ctxBase" version="3">
+    <org.eventb.core.extendsContext name="'" org.eventb.core.target="S_Ctx_2"/>
+    <org.eventb.core.constant de.prob.symbolic.symbolicAttribute="false" name="(" org.eventb.core.identifier="ROUTES"/>
+    <org.eventb.core.axiom name=")" org.eventb.core.comment="L'ensemble des routes bien formées (continues et acycliques)" org.eventb.core.label="axm1" org.eventb.core.predicate="ROUTES = {r· r ∈ VOIES ⤔ VOIES ∧ r ⊆ Reseau ∧ (r ≠ ∅ ⇒ card(dom(r) ∖ ran(r)) = 1) ∧ (∀S· S ⊆ dom(r) ∧ S ≠ ∅ ⇒ r[S] ⊈ S)∣ r}"/>
+</org.eventb.core.contextFile>

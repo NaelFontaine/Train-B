@@ -20,7 +20,7 @@
         <org.eventb.core.refinesEvent name="'" org.eventb.core.target="partirVers"/>
         <org.eventb.core.action name="(" org.eventb.core.assignment="teteDansVoie(train) ≔ voieDeSortie(trainDansArret(train))" org.eventb.core.label="act3"/>
     </org.eventb.core.event>
-    <org.eventb.core.invariant name="5" org.eventb.core.comment=" l'invariant qu'on voudra utiliser :&#10;∀ t· t∈trains ∧ teteDansVoie(t) ≠ queueDansVoie(t) ⇒ &#10;&#9;&#9;queueDansVoie(t) ↦ teteDansVoie(t) ∈ Reseau" org.eventb.core.label="inv1" org.eventb.core.predicate="teteDansVoie ∈ dom(enTransitVers) → VOIES"/>
+    <org.eventb.core.invariant name="5" org.eventb.core.label="inv1" org.eventb.core.predicate="teteDansVoie ∈ dom(enTransitVers) → VOIES"/>
     <org.eventb.core.event name="7" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="entrerVoie">
         <org.eventb.core.parameter name="'" org.eventb.core.identifier="train"/>
         <org.eventb.core.parameter name="(" org.eventb.core.identifier="nouvelleVoie"/>

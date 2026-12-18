@@ -10,6 +10,8 @@
     <org.eventb.core.axiom name="." org.eventb.core.label="axm4" org.eventb.core.predicate="voieDeSortie ∈ ARRETS ↣ VOIES"/>
     <org.eventb.core.axiom name="/" org.eventb.core.label="axm5" org.eventb.core.predicate="voieDEntree ∈ ARRETS  ↣ VOIES"/>
     <org.eventb.core.constant de.prob.symbolic.symbolicAttribute="false" name="0" org.eventb.core.identifier="voieDEntree"/>
-    <org.eventb.core.axiom name="1" org.eventb.core.label="axm6" org.eventb.core.predicate="∀ a·voieDeSortie(a) ≠ voieDEntree(a) "/>
+    <org.eventb.core.axiom name="3" org.eventb.core.label="axm8" org.eventb.core.predicate="∀ a·voieDEntree(a) ↦ voieDeSortie(a)  ∈ Reseau"/>
+    <org.eventb.core.axiom name="4" org.eventb.core.label="axm9" org.eventb.core.predicate="∀ a, voie · (voie ∈ VOIES ∧ voie ↦ voieDeSortie(a) ∈ Reseau) ⇒ voie = voieDEntree(a) "/>
+    <org.eventb.core.axiom name="5" org.eventb.core.label="axm10" org.eventb.core.predicate="∀ a, voie · (voie ∈ VOIES ∧ voieDEntree(a) ↦ voie ∈ Reseau) ⇒ voie = voieDeSortie(a) "/>
     <org.eventb.core.axiom name="2" org.eventb.core.label="axm7" org.eventb.core.predicate="finite(VOIES)"/>
 </org.eventb.core.contextFile>

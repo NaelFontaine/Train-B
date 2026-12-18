@@ -36,8 +36,8 @@
         <org.eventb.core.prPred name="p3" org.eventb.core.predicate="dom(∅ ⦂ ℙ(TRAINS×ARRETS))∩dom(∅ ⦂ ℙ(TRAINS×ARRETS))=(∅ ⦂ ℙ(TRAINS))"/>
         <org.eventb.core.prPred name="p1" org.eventb.core.predicate="(∅ ⦂ ℙ(TRAINS))=dom(∅ ⦂ ℙ(TRAINS×ARRETS))∪dom(∅ ⦂ ℙ(TRAINS×ARRETS))"/>
         <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
-        <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.trueGoal"/>
         <org.eventb.core.prReas name="r0" org.eventb.core.prRID="org.eventb.core.seqprover.partitionRewrites"/>
+        <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.trueGoal"/>
     </org.eventb.core.prProof>
     <org.eventb.core.prProof name="entreArret/inv2/INV" org.eventb.core.confidence="1000" org.eventb.core.prFresh="" org.eventb.core.prGoal="p0" org.eventb.core.prHyps="p1,p2,p3,p4,p5,p6,p7" org.eventb.core.prSets="ARRETS,TRAINS">
         <org.eventb.core.lang name="L"/>
@@ -161,9 +161,9 @@
         <org.eventb.core.prPred name="p0" org.eventb.core.predicate="enTransitVers∈trains∪{train} ⇸ ARRETS"/>
         <org.eventb.core.prPred name="p3" org.eventb.core.predicate="train∈TRAINS ∖ trains"/>
         <org.eventb.core.prPred name="p8" org.eventb.core.predicate="dom(trainDansArret)∩dom(enTransitVers)=(∅ ⦂ ℙ(TRAINS))"/>
-        <org.eventb.core.prReas name="r3" org.eventb.core.prRID="com.clearsy.atelierb.provers.core.externalML:1"/>
         <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.eqL1:1"/>
         <org.eventb.core.prReas name="r0" org.eventb.core.prRID="org.eventb.core.seqprover.partitionRewrites"/>
+        <org.eventb.core.prReas name="r3" org.eventb.core.prRID="com.clearsy.atelierb.provers.core.externalML:1"/>
         <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.typeRewrites:1"/>
     </org.eventb.core.prProof>
     <org.eventb.core.prProof name="mettreEnService/inv2/INV" org.eventb.core.confidence="1000" org.eventb.core.prFresh="" org.eventb.core.prGoal="p0" org.eventb.core.prHyps="p1,p2,p3,p4,p5,p6" org.eventb.core.prSets="ARRETS,TRAINS">
@@ -234,9 +234,9 @@
         <org.eventb.core.prPred name="p10" org.eventb.core.predicate="trains⊆TRAINS"/>
         <org.eventb.core.prPred name="p3" org.eventb.core.predicate="train∈TRAINS ∖ trains"/>
         <org.eventb.core.prPred name="p8" org.eventb.core.predicate="dom(trainDansArret)∩dom(enTransitVers)=(∅ ⦂ ℙ(TRAINS))"/>
-        <org.eventb.core.prReas name="r3" org.eventb.core.prRID="com.clearsy.atelierb.provers.core.externalML:1"/>
         <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.eqL1:1"/>
         <org.eventb.core.prReas name="r0" org.eventb.core.prRID="org.eventb.core.seqprover.partitionRewrites"/>
+        <org.eventb.core.prReas name="r3" org.eventb.core.prRID="com.clearsy.atelierb.provers.core.externalML:1"/>
         <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.typeRewrites:1"/>
     </org.eventb.core.prProof>
     <org.eventb.core.prProof name="entreArret/arret/WWD" org.eventb.core.confidence="1000" org.eventb.core.prFresh="" org.eventb.core.prGoal="p0" org.eventb.core.prHyps="p1,p2" org.eventb.core.prSets="ARRETS,TRAINS">
@@ -548,8 +548,8 @@
         <org.eventb.core.prPred name="p3" org.eventb.core.predicate="partition(trains,dom(trainDansArret),dom(enTransitVers))">
             <org.eventb.core.prIdent name="trainDansArret" org.eventb.core.type="ℙ(TRAINS×ARRETS)"/>
         </org.eventb.core.prPred>
-        <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
         <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.genMPL4"/>
+        <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
         <org.eventb.core.prReas name="r0" org.eventb.core.prRID="org.eventb.core.seqprover.partitionRewrites"/>
         <org.eventb.core.prReas name="r3" org.eventb.core.prRID="org.eventb.core.seqprover.isFunGoal"/>
     </org.eventb.core.prProof>
@@ -593,9 +593,9 @@
         <org.eventb.core.prPred name="p8" org.eventb.core.predicate="dom(trainDansArret)∩dom(enTransitVers)=(∅ ⦂ ℙ(TRAINS))"/>
         <org.eventb.core.prPred name="p5" org.eventb.core.predicate="finite(TRAINS)"/>
         <org.eventb.core.prPred name="p6" org.eventb.core.predicate="partition(trains,dom(trainDansArret),dom(enTransitVers))"/>
-        <org.eventb.core.prReas name="r3" org.eventb.core.prRID="com.clearsy.atelierb.provers.core.externalML:1"/>
         <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.eqL1:1"/>
         <org.eventb.core.prReas name="r0" org.eventb.core.prRID="org.eventb.core.seqprover.partitionRewrites"/>
+        <org.eventb.core.prReas name="r3" org.eventb.core.prRID="com.clearsy.atelierb.provers.core.externalML:1"/>
         <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.typeRewrites:1"/>
     </org.eventb.core.prProof>
     <org.eventb.core.prProof name="entrerArret/inv2/INV" org.eventb.core.confidence="1000" org.eventb.core.prFresh="" org.eventb.core.prGoal="p0" org.eventb.core.prHyps="p1,p2,p3,p4,p5,p6,p7" org.eventb.core.prSets="ARRETS,TRAINS">
@@ -668,10 +668,10 @@
         <org.eventb.core.prPred name="p12" org.eventb.core.predicate="trains⊆TRAINS"/>
         <org.eventb.core.prPred name="p0" org.eventb.core.predicate="partition(trains,dom(trainDansArret{train ↦ enTransitVers(train)}),dom({train} ⩤ enTransitVers))"/>
         <org.eventb.core.prPred name="p9" org.eventb.core.predicate="dom(trainDansArret)∩dom(enTransitVers)=(∅ ⦂ ℙ(TRAINS))"/>
-        <org.eventb.core.prReas name="r4" org.eventb.core.prRID="com.clearsy.atelierb.provers.core.externalML:1"/>
-        <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
         <org.eventb.core.prReas name="r3" org.eventb.core.prRID="org.eventb.core.seqprover.eqL1:1"/>
+        <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
         <org.eventb.core.prReas name="r0" org.eventb.core.prRID="org.eventb.core.seqprover.partitionRewrites"/>
+        <org.eventb.core.prReas name="r4" org.eventb.core.prRID="com.clearsy.atelierb.provers.core.externalML:1"/>
         <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.typeRewrites:1"/>
     </org.eventb.core.prProof>
     <org.eventb.core.prProof name="entrerArret/grd1/GRD" org.eventb.core.confidence="1000" org.eventb.core.prFresh="" org.eventb.core.prGoal="p0" org.eventb.core.prHyps="p1,p2,p3,p4,p5,p6" org.eventb.core.prSets="ARRETS,TRAINS">
@@ -711,9 +711,9 @@
         <org.eventb.core.prPred name="p8" org.eventb.core.predicate="dom(trainDansArret)∩dom(enTransitVers)=(∅ ⦂ ℙ(TRAINS))"/>
         <org.eventb.core.prPred name="p5" org.eventb.core.predicate="finite(TRAINS)"/>
         <org.eventb.core.prPred name="p6" org.eventb.core.predicate="partition(trains,dom(trainDansArret),dom(enTransitVers))"/>
-        <org.eventb.core.prReas name="r3" org.eventb.core.prRID="com.clearsy.atelierb.provers.core.externalML:1"/>
         <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.eqL1:1"/>
         <org.eventb.core.prReas name="r0" org.eventb.core.prRID="org.eventb.core.seqprover.partitionRewrites"/>
+        <org.eventb.core.prReas name="r3" org.eventb.core.prRID="com.clearsy.atelierb.provers.core.externalML:1"/>
         <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.typeRewrites:1"/>
     </org.eventb.core.prProof>
     <org.eventb.core.prProof name="entrerArret/grd3/GRD" org.eventb.core.confidence="1000" org.eventb.core.prFresh="" org.eventb.core.prGoal="p0" org.eventb.core.prHyps="p1,p2,p3,p4,p5,p6,p7" org.eventb.core.prSets="ARRETS,TRAINS">
@@ -828,8 +828,8 @@
         <org.eventb.core.prPred name="p3" org.eventb.core.predicate="partition(trains,dom(trainDansArret),dom(enTransitVers))">
             <org.eventb.core.prIdent name="trainDansArret" org.eventb.core.type="ℙ(TRAINS×ARRETS)"/>
         </org.eventb.core.prPred>
-        <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
         <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.genMPL4"/>
+        <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
         <org.eventb.core.prReas name="r0" org.eventb.core.prRID="org.eventb.core.seqprover.partitionRewrites"/>
         <org.eventb.core.prReas name="r3" org.eventb.core.prRID="org.eventb.core.seqprover.isFunGoal"/>
     </org.eventb.core.prProof>
@@ -860,8 +860,8 @@
             <org.eventb.core.prIdent name="trains" org.eventb.core.type="ℙ(TRAINS)"/>
         </org.eventb.core.prPred>
         <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
-        <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.trueGoal"/>
         <org.eventb.core.prReas name="r0" org.eventb.core.prRID="org.eventb.core.seqprover.partitionRewrites"/>
+        <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.trueGoal"/>
     </org.eventb.core.prProof>
     <org.eventb.core.prProof name="partirVers/inv1/INV" org.eventb.core.confidence="1000" org.eventb.core.prFresh="" org.eventb.core.prGoal="p0" org.eventb.core.prHyps="p1,p2,p3,p4,p5,p6,p7,p8" org.eventb.core.prSets="ARRETS,TRAINS">
         <org.eventb.core.lang name="L"/>
@@ -914,10 +914,10 @@
         <org.eventb.core.prPred name="p12" org.eventb.core.predicate="trains⊆TRAINS"/>
         <org.eventb.core.prPred name="p10" org.eventb.core.predicate="dom(trainDansArret)∩dom(enTransitVers)=(∅ ⦂ ℙ(TRAINS))"/>
         <org.eventb.core.prPred name="p8" org.eventb.core.predicate="destination≠trainDansArret(train)"/>
-        <org.eventb.core.prReas name="r4" org.eventb.core.prRID="com.clearsy.atelierb.provers.core.externalML:1"/>
-        <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
         <org.eventb.core.prReas name="r3" org.eventb.core.prRID="org.eventb.core.seqprover.eqL1:1"/>
+        <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
         <org.eventb.core.prReas name="r0" org.eventb.core.prRID="org.eventb.core.seqprover.partitionRewrites"/>
+        <org.eventb.core.prReas name="r4" org.eventb.core.prRID="com.clearsy.atelierb.provers.core.externalML:1"/>
         <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.typeRewrites:1"/>
     </org.eventb.core.prProof>
     <org.eventb.core.prProof name="partirVers/inv2/INV" org.eventb.core.confidence="1000" org.eventb.core.prFresh="" org.eventb.core.prGoal="p0" org.eventb.core.prHyps="p1,p2,p3" org.eventb.core.prSets="ARRETS,TRAINS">
@@ -993,9 +993,9 @@
         <org.eventb.core.prPred name="p6" org.eventb.core.predicate="trains=dom({train} ⩤ trainDansArret)∪dom(enTransitVers{train ↦ destination})"/>
         <org.eventb.core.prPred name="p12" org.eventb.core.predicate="dom({train} ⩤ trainDansArret)∩dom(enTransitVers{train ↦ destination})=(∅ ⦂ ℙ(TRAINS))"/>
         <org.eventb.core.prPred name="p3" org.eventb.core.predicate="destination≠trainDansArret(train)"/>
-        <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
         <org.eventb.core.prReas name="r3" org.eventb.core.prRID="org.eventb.core.seqprover.eqL1:1"/>
         <org.eventb.core.prReas name="r4" org.eventb.core.prRID="com.clearsy.atelierb.provers.core.externalPP:1"/>
+        <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
         <org.eventb.core.prReas name="r0" org.eventb.core.prRID="org.eventb.core.seqprover.partitionRewrites"/>
         <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.typeRewrites:1"/>
     </org.eventb.core.prProof>
@@ -1102,8 +1102,8 @@
             <org.eventb.core.prIdent name="enTransitVers" org.eventb.core.type="ℙ(TRAINS×ARRETS)"/>
         </org.eventb.core.prPred>
         <org.eventb.core.prPred name="p2" org.eventb.core.predicate="train∈dom(trainDansArret)"/>
-        <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
         <org.eventb.core.prReas name="r1" org.eventb.core.prRID="org.eventb.core.seqprover.genMPL4"/>
+        <org.eventb.core.prReas name="r2" org.eventb.core.prRID="org.eventb.core.seqprover.autoRewritesL4:0"/>
         <org.eventb.core.prReas name="r0" org.eventb.core.prRID="org.eventb.core.seqprover.partitionRewrites"/>
         <org.eventb.core.prReas name="r3" org.eventb.core.prRID="org.eventb.core.seqprover.isFunGoal"/>
     </org.eventb.core.prProof>

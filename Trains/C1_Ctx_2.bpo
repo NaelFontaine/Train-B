@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="0">
+    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poIdentifier name="ARRETS" org.eventb.core.type="ℙ(ARRETS)"/>
+        <org.eventb.core.poIdentifier name="TRAINS" org.eventb.core.type="ℙ(TRAINS)"/>
+        <org.eventb.core.poPredicate name="TRAINT" org.eventb.core.predicate="finite(TRAINS)" org.eventb.core.source="/Trains/C1_Ctx_0.buc|org.eventb.core.contextFile#C1_Ctx_0|org.eventb.core.axiom#)"/>
+        <org.eventb.core.poPredicate name="TRAINU" org.eventb.core.predicate="finite(ARRETS)" org.eventb.core.source="/Trains/C1_Ctx_0.buc|org.eventb.core.contextFile#C1_Ctx_0|org.eventb.core.axiom#*"/>
+        <org.eventb.core.poIdentifier name="VOIES" org.eventb.core.type="ℙ(VOIES)"/>
+        <org.eventb.core.poIdentifier name="voieDeSortie" org.eventb.core.type="ℙ(ARRETS×VOIES)"/>
+        <org.eventb.core.poIdentifier name="voieDEntree" org.eventb.core.type="ℙ(ARRETS×VOIES)"/>
+        <org.eventb.core.poIdentifier name="Reseau" org.eventb.core.type="ℙ(VOIES×VOIES)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poSequent name="axm8/WD" org.eventb.core.accurate="true" org.eventb.core.poDesc="Well-definedness of Axiom" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/Trains/C1_Ctx_2.bpo|org.eventb.core.poFile#C1_Ctx_2|org.eventb.core.poPredicateSet#HYPC1_Ctx_5"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="∀a⦂ARRETS·a∈dom(voieDEntree)∧voieDEntree∈ARRETS ⇸ VOIES∧a∈dom(voieDeSortie)∧voieDeSortie∈ARRETS ⇸ VOIES" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#3"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#3"/>
+        <org.eventb.core.poSelHint name="SEQHYS" org.eventb.core.poSelHintFst="/Trains/C1_Ctx_2.bpo|org.eventb.core.poFile#C1_Ctx_2|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poSelHintSnd="/Trains/C1_Ctx_2.bpo|org.eventb.core.poFile#C1_Ctx_2|org.eventb.core.poPredicateSet#HYPC1_Ctx_5"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poSequent name="axm9/WD" org.eventb.core.accurate="true" org.eventb.core.poDesc="Well-definedness of Axiom" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/Trains/C1_Ctx_2.bpo|org.eventb.core.poFile#C1_Ctx_2|org.eventb.core.poPredicateSet#HYPC1_Ctx_6"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="∀a⦂ARRETS,voie⦂VOIES·(voie∈VOIES⇒a∈dom(voieDeSortie)∧voieDeSortie∈ARRETS ⇸ VOIES)∧(voie∈VOIES∧voie ↦ voieDeSortie(a)∈Reseau⇒a∈dom(voieDEntree)∧voieDEntree∈ARRETS ⇸ VOIES)" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#4"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#4"/>
+        <org.eventb.core.poSelHint name="SEQHYS" org.eventb.core.poSelHintFst="/Trains/C1_Ctx_2.bpo|org.eventb.core.poFile#C1_Ctx_2|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poSelHintSnd="/Trains/C1_Ctx_2.bpo|org.eventb.core.poFile#C1_Ctx_2|org.eventb.core.poPredicateSet#HYPC1_Ctx_6"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poSequent name="axm10/WD" org.eventb.core.accurate="true" org.eventb.core.poDesc="Well-definedness of Axiom" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/Trains/C1_Ctx_2.bpo|org.eventb.core.poFile#C1_Ctx_2|org.eventb.core.poPredicateSet#HYPC1_Ctx_7"/>
+        <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="∀a⦂ARRETS,voie⦂VOIES·(voie∈VOIES⇒a∈dom(voieDEntree)∧voieDEntree∈ARRETS ⇸ VOIES)∧(voie∈VOIES∧voieDEntree(a) ↦ voie∈Reseau⇒a∈dom(voieDeSortie)∧voieDeSortie∈ARRETS ⇸ VOIES)" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#5"/>
+        <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#5"/>
+        <org.eventb.core.poSelHint name="SEQHYS" org.eventb.core.poSelHintFst="/Trains/C1_Ctx_2.bpo|org.eventb.core.poFile#C1_Ctx_2|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poSelHintSnd="/Trains/C1_Ctx_2.bpo|org.eventb.core.poFile#C1_Ctx_2|org.eventb.core.poPredicateSet#HYPC1_Ctx_7"/>
+    </org.eventb.core.poSequent>
+    <org.eventb.core.poPredicateSet name="HYPC1_Ctx_5" org.eventb.core.parentSet="/Trains/C1_Ctx_2.bpo|org.eventb.core.poFile#C1_Ctx_2|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="Reseau∈VOIES ↔ VOIES" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#*"/>
+        <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="∀v1⦂VOIES,v2⦂VOIES·v1 ↦ v2∈Reseau⇒v2 ↦ v1∉Reseau" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#+"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="∀v⦂VOIES·v ↦ v∉Reseau" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#,"/>
+        <org.eventb.core.poPredicate name="PRD3" org.eventb.core.predicate="voieDeSortie∈ARRETS ↣ VOIES" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#."/>
+        <org.eventb.core.poPredicate name="PRD4" org.eventb.core.predicate="voieDEntree∈ARRETS ↣ VOIES" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#\/"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="HYPC1_Ctx_6" org.eventb.core.parentSet="/Trains/C1_Ctx_2.bpo|org.eventb.core.poFile#C1_Ctx_2|org.eventb.core.poPredicateSet#HYPC1_Ctx_5" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD5" org.eventb.core.predicate="∀a⦂ARRETS·voieDEntree(a) ↦ voieDeSortie(a)∈Reseau" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#3"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="HYPC1_Ctx_7" org.eventb.core.parentSet="/Trains/C1_Ctx_2.bpo|org.eventb.core.poFile#C1_Ctx_2|org.eventb.core.poPredicateSet#HYPC1_Ctx_6" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD6" org.eventb.core.predicate="∀a⦂ARRETS,voie⦂VOIES·voie∈VOIES∧voie ↦ voieDeSortie(a)∈Reseau⇒voie=voieDEntree(a)" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#4"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/Trains/C1_Ctx_2.bpo|org.eventb.core.poFile#C1_Ctx_2|org.eventb.core.poPredicateSet#HYPC1_Ctx_7" org.eventb.core.poStamp="0">
+        <org.eventb.core.poPredicate name="PRD7" org.eventb.core.predicate="∀a⦂ARRETS,voie⦂VOIES·voie∈VOIES∧voieDEntree(a) ↦ voie∈Reseau⇒voie=voieDeSortie(a)" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#5"/>
+        <org.eventb.core.poPredicate name="PRD8" org.eventb.core.predicate="finite(VOIES)" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#2"/>
+    </org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>

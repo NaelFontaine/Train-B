@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <org.eventb.core.machineFile org.eventb.core.configuration="org.eventb.core.fwd" version="5">
-    <org.eventb.core.refinesMachine name="'" org.eventb.core.target="S_Mch_0"/>
-    <org.eventb.core.seesContext name="(" org.eventb.core.target="S_Ctx_0"/>
+    <org.eventb.core.refinesMachine name="'" org.eventb.core.target="C1_Mch_0"/>
+    <org.eventb.core.seesContext name="(" org.eventb.core.target="C1_Ctx_0"/>
     <org.eventb.core.variable name=")" org.eventb.core.identifier="trains"/>
     <org.eventb.core.variable name="," org.eventb.core.identifier="trainDansArret"/>
     <org.eventb.core.event name="-" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="INITIALISATION">

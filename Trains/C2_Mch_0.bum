@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.machineFile org.eventb.core.configuration="org.eventb.core.fwd" version="5">
+    <org.eventb.core.refinesMachine name="'" org.eventb.core.target="C1_Mch_4"/>
+    <org.eventb.core.seesContext name="(" org.eventb.core.target="C2_Ctx_0"/>
+    <org.eventb.core.variable name=")" org.eventb.core.identifier="trains"/>
+    <org.eventb.core.variable name="," org.eventb.core.identifier="trainDansArret"/>
+    <org.eventb.core.variable name="0" org.eventb.core.identifier="enTransitVers"/>
+    <org.eventb.core.variable name=";" org.eventb.core.identifier="teteDansVoie"/>
+    <org.eventb.core.variable name="B" org.eventb.core.identifier="queueDansVoie"/>
+    <org.eventb.core.variable name="J" org.eventb.core.identifier="routes"/>
+    <org.eventb.core.event name="K" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="INITIALISATION">
+        <org.eventb.core.action name="'" org.eventb.core.assignment="wagons ≔ ∅" org.eventb.core.label="act7"/>
+        <org.eventb.core.action name="(" org.eventb.core.assignment="avantWagonDansVoie ≔ ∅" org.eventb.core.label="act8"/>
+        <org.eventb.core.action name=")" org.eventb.core.assignment="arriereWagonDansVoie ≔ ∅" org.eventb.core.label="act9"/>
+        <org.eventb.core.action name="*" org.eventb.core.assignment="teteTrain ≔ ∅" org.eventb.core.label="act10"/>
+        <org.eventb.core.action name="+" org.eventb.core.assignment="queueTrain ≔ ∅" org.eventb.core.label="act11"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="L" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="mettreEnService">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="mettreEnService"/>
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="r"/>
+        <org.eventb.core.parameter name=")" org.eventb.core.identifier="tete"/>
+        <org.eventb.core.parameter name="*" org.eventb.core.identifier="queue"/>
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd3" org.eventb.core.predicate="r ∈ WAGONS ⤔ WAGONS"/>
+        <org.eventb.core.guard name="," org.eventb.core.label="grd4" org.eventb.core.predicate="queue ∈ WAGONS"/>
+        <org.eventb.core.guard name="-" org.eventb.core.label="grd5" org.eventb.core.predicate="tete ∈ WAGONS"/>
+        <org.eventb.core.guard name="." org.eventb.core.label="grd6" org.eventb.core.predicate="r = ∅ ⇔ tete = queue"/>
+        <org.eventb.core.guard name="/" org.eventb.core.label="grd7" org.eventb.core.predicate="r ≠ ∅ ⇒ dom(r) ∖ ran(r) = {tete}"/>
+        <org.eventb.core.guard name="0" org.eventb.core.label="grd8" org.eventb.core.predicate="r ≠ ∅ ⇒ ran(r) ∖ dom(r) = {queue}"/>
+        <org.eventb.core.guard name="1" org.eventb.core.label="grd9" org.eventb.core.predicate="∀S· S ⊆ dom(r) ∧ S ≠ ∅ ⇒ r[S] ⊈ S"/>
+        <org.eventb.core.guard name="2" org.eventb.core.label="grd10" org.eventb.core.predicate="∀t· t ∈ trains ⇒ (ran(r) ∪ {tete}) ∩ (ran(wagons(t)) ∪ {teteTrain(t)}) = ∅"/>
+        <org.eventb.core.action name="3" org.eventb.core.assignment="wagons(train) ≔ r" org.eventb.core.label="act4"/>
+        <org.eventb.core.action name="4" org.eventb.core.assignment="teteTrain(train) ≔ tete" org.eventb.core.label="act5"/>
+        <org.eventb.core.action name="5" org.eventb.core.assignment="queueTrain(train) ≔ queue" org.eventb.core.label="act6"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="M" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="entrerArret">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="entrerArret"/>
+        <org.eventb.core.action name="(" org.eventb.core.assignment="avantWagonDansVoie ≔ {teteTrain(train)} ⩤ avantWagonDansVoie" org.eventb.core.label="act5"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="N" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="partirVers">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="partirVers"/>
+        <org.eventb.core.action name="(" org.eventb.core.assignment="avantWagonDansVoie(teteTrain(train)) ≔ voieDeSortie(trainDansArret(train))" org.eventb.core.label="act4"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="O" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="entrerVoie">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="entrerVoie"/>
+        <org.eventb.core.action name="(" org.eventb.core.assignment="avantWagonDansVoie(teteTrain(train)) ≔ routes(train)(teteDansVoie(train))" org.eventb.core.label="act3"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="P" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="quitterVoie">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="quitterVoie"/>
+        <org.eventb.core.action name="(" org.eventb.core.assignment="arriereWagonDansVoie ≔ {queueTrain(train)} ⩤ arriereWagonDansVoie" org.eventb.core.label="act2"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="Q" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="entrerQueue">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="entrerQueue"/>
+        <org.eventb.core.action name="(" org.eventb.core.assignment="arriereWagonDansVoie(queueTrain(train)) ≔ teteDansVoie(train)" org.eventb.core.label="act2"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="R" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="assignerRoute">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="assignerRoute"/>
+    </org.eventb.core.event>
+    <org.eventb.core.variable name="S" org.eventb.core.identifier="wagons"/>
+    <org.eventb.core.invariant name="T" org.eventb.core.comment="les trains avec &gt;= 2 wagons" org.eventb.core.label="inv1" org.eventb.core.predicate="wagons ∈ trains → (WAGONS ⤔ WAGONS)"/>
+    <org.eventb.core.invariant name="U" org.eventb.core.label="inv2" org.eventb.core.predicate="avantWagonDansVoie ∈ WAGONS ⇸ VOIES"/>
+    <org.eventb.core.invariant name="a" org.eventb.core.label="inv11" org.eventb.core.predicate="arriereWagonDansVoie ∈ WAGONS ⇸ VOIES"/>
+    <org.eventb.core.invariant name="V" org.eventb.core.label="inv3" org.eventb.core.predicate="teteTrain ∈ trains ↣ WAGONS"/>
+    <org.eventb.core.invariant name="W" org.eventb.core.label="inv4" org.eventb.core.predicate="queueTrain ∈ trains ↣ WAGONS"/>
+    <org.eventb.core.variable name="X" org.eventb.core.identifier="avantWagonDansVoie"/>
+    <org.eventb.core.variable name="b" org.eventb.core.identifier="arriereWagonDansVoie"/>
+    <org.eventb.core.variable name="Y" org.eventb.core.identifier="teteTrain"/>
+    <org.eventb.core.variable name="Z" org.eventb.core.identifier="queueTrain"/>
+    <org.eventb.core.invariant name="[" org.eventb.core.comment="ensemble des wagons des trains&#10;                                                                                                                en service" org.eventb.core.label="inv5" org.eventb.core.predicate="dom(avantWagonDansVoie) ∪ dom(arriereWagonDansVoie)&#10;⊆ ran(union(ran(wagons))) ∪ ran(teteTrain)"/>
+    <org.eventb.core.invariant name="\" org.eventb.core.comment="Les trains à 1 wagon ont le même wagon de tête et de queue" org.eventb.core.label="inv6" org.eventb.core.predicate="∀t·t ∈ trains ⇒ (wagons(t) = ∅ ⇔ teteTrain(t) = queueTrain(t))"/>
+    <org.eventb.core.invariant name="]" org.eventb.core.comment="Invariant de succession: la tête est au début" org.eventb.core.label="inv7" org.eventb.core.predicate="∀t·t ∈ trains ∧ wagons(t) ≠ ∅ ⇒  dom(wagons(t)) ∖ ran(wagons(t)) = {teteTrain(t)}"/>
+    <org.eventb.core.invariant name="^" org.eventb.core.comment="Invariant de succession: la queue est à la fin" org.eventb.core.label="inv8" org.eventb.core.predicate="∀t·t ∈ trains ∧ wagons(t) ≠ ∅ ⇒ ran(wagons(t)) ∖ dom(wagons(t)) = {queueTrain(t)}"/>
+    <org.eventb.core.invariant name="_" org.eventb.core.comment="Pas de cycle" org.eventb.core.label="inv9" org.eventb.core.predicate="∀t,S·t ∈ trains ∧ S ⊆ dom(wagons(t)) ∧ S ≠ ∅ ⇒ wagons(t)[S] ⊈ S"/>
+    <org.eventb.core.invariant name="`" org.eventb.core.comment="un wagon n'appartient qu'à un seul train" org.eventb.core.label="inv10" org.eventb.core.predicate="∀t1,t2,w· t1 ∈ trains ∧ t2 ∈ trains ∧ w ∈ ran(wagons(t1)) ∪ {teteTrain(t1)} ∧&#10;    w ∈ ran(wagons(t2)) ∪ {teteTrain(t2)} ⇒ t1 = t2"/>
+    <org.eventb.core.invariant name="c" org.eventb.core.comment="collage tete" org.eventb.core.label="glu1" org.eventb.core.predicate="teteDansVoie = teteTrain ; avantWagonDansVoie"/>
+    <org.eventb.core.invariant name="d" org.eventb.core.comment="collage queue" org.eventb.core.label="glu2" org.eventb.core.predicate="queueDansVoie = queueTrain ; arriereWagonDansVoie"/>
+    <org.eventb.core.invariant name="e" org.eventb.core.label="thm1" org.eventb.core.predicate="ran(queueTrain) ⊆ ran(union(ran(wagons))) ∪ ran(teteTrain)" org.eventb.core.theorem="true"/>
+</org.eventb.core.machineFile>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.poFile org.eventb.core.poStamp="2">
+    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.poStamp="1">
+        <org.eventb.core.poIdentifier name="ARRETS" org.eventb.core.type="ℙ(ARRETS)"/>
+        <org.eventb.core.poIdentifier name="TRAINS" org.eventb.core.type="ℙ(TRAINS)"/>
+        <org.eventb.core.poPredicate name="TRAINT" org.eventb.core.predicate="finite(TRAINS)" org.eventb.core.source="/Trains/C1_Ctx_0.buc|org.eventb.core.contextFile#C1_Ctx_0|org.eventb.core.axiom#)"/>
+        <org.eventb.core.poPredicate name="TRAINU" org.eventb.core.predicate="finite(ARRETS)" org.eventb.core.source="/Trains/C1_Ctx_0.buc|org.eventb.core.contextFile#C1_Ctx_0|org.eventb.core.axiom#*"/>
+        <org.eventb.core.poIdentifier name="VOIES" org.eventb.core.type="ℙ(VOIES)"/>
+        <org.eventb.core.poIdentifier name="voieDeSortie" org.eventb.core.type="ℙ(ARRETS×VOIES)"/>
+        <org.eventb.core.poIdentifier name="voieDEntree" org.eventb.core.type="ℙ(ARRETS×VOIES)"/>
+        <org.eventb.core.poIdentifier name="Reseau" org.eventb.core.type="ℙ(VOIES×VOIES)"/>
+        <org.eventb.core.poPredicate name="voieDeSortif" org.eventb.core.predicate="Reseau∈VOIES ↔ VOIES" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#*"/>
+        <org.eventb.core.poPredicate name="voieDeSortig" org.eventb.core.predicate="∀v1⦂VOIES,v2⦂VOIES·v1 ↦ v2∈Reseau⇒v2 ↦ v1∉Reseau" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#+"/>
+        <org.eventb.core.poPredicate name="voieDeSortih" org.eventb.core.predicate="∀v⦂VOIES·v ↦ v∉Reseau" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#,"/>
+        <org.eventb.core.poPredicate name="voieDeSortii" org.eventb.core.predicate="voieDeSortie∈ARRETS ↣ VOIES" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#."/>
+        <org.eventb.core.poPredicate name="voieDeSortij" org.eventb.core.predicate="voieDEntree∈ARRETS ↣ VOIES" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#\/"/>
+        <org.eventb.core.poPredicate name="voieDeSortik" org.eventb.core.predicate="∀a⦂ARRETS·voieDEntree(a) ↦ voieDeSortie(a)∈Reseau" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#3"/>
+        <org.eventb.core.poPredicate name="voieDeSortil" org.eventb.core.predicate="∀a⦂ARRETS,voie⦂VOIES·voie∈VOIES∧voie ↦ voieDeSortie(a)∈Reseau⇒voie=voieDEntree(a)" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#4"/>
+        <org.eventb.core.poPredicate name="voieDeSortim" org.eventb.core.predicate="∀a⦂ARRETS,voie⦂VOIES·voie∈VOIES∧voieDEntree(a) ↦ voie∈Reseau⇒voie=voieDeSortie(a)" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#5"/>
+        <org.eventb.core.poPredicate name="voieDeSortin" org.eventb.core.predicate="finite(VOIES)" org.eventb.core.source="/Trains/C1_Ctx_2.buc|org.eventb.core.contextFile#C1_Ctx_2|org.eventb.core.axiom#2"/>
+        <org.eventb.core.poIdentifier name="WAGONS" org.eventb.core.type="ℙ(WAGONS)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/Trains/C2_Ctx_0.bpo|org.eventb.core.poFile#C2_Ctx_0|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="2">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="finite(WAGONS)" org.eventb.core.source="/Trains/C2_Ctx_0.buc|org.eventb.core.contextFile#C2_Ctx_0|org.eventb.core.axiom#)"/>
+    </org.eventb.core.poPredicateSet>
+</org.eventb.core.poFile>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<org.eventb.core.machineFile org.eventb.core.configuration="org.eventb.core.fwd" version="5">
+    <org.eventb.core.refinesMachine name="'" org.eventb.core.target="S_Mch_2"/>
+    <org.eventb.core.seesContext name="(" org.eventb.core.target="S_Ctx_2"/>
+    <org.eventb.core.variable name=")" org.eventb.core.identifier="trains"/>
+    <org.eventb.core.variable name="," org.eventb.core.identifier="trainDansArret"/>
+    <org.eventb.core.variable name="0" org.eventb.core.identifier="enTransitVers"/>
+    <org.eventb.core.variable name=";" org.eventb.core.identifier="teteDansVoie"/>
+    <org.eventb.core.event name="=" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="INITIALISATION">
+        <org.eventb.core.action name="'" org.eventb.core.assignment="queueDansVoie ≔ ∅" org.eventb.core.label="act5"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="&gt;" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="mettreEnService">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="mettreEnService"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="?" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="entrerArret">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="entrerArret"/>
+        <org.eventb.core.guard name=")" org.eventb.core.label="grd4" org.eventb.core.predicate="train ∈ dom(teteDansVoie) ∩ dom(queueDansVoie)"/>
+        <org.eventb.core.guard name="*" org.eventb.core.label="grd5" org.eventb.core.predicate="teteDansVoie(train) = queueDansVoie(train)"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="@" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="partirVers">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="partirVers"/>
+        <org.eventb.core.guard name="(" org.eventb.core.label="grd4" org.eventb.core.predicate="train ∉ dom(queueDansVoie)"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="A" org.eventb.core.convergence="0" org.eventb.core.extended="true" org.eventb.core.label="entrerVoie">
+        <org.eventb.core.refinesEvent name="'" org.eventb.core.target="entrerVoie"/>
+        <org.eventb.core.guard name=")" org.eventb.core.label="grd5" org.eventb.core.predicate="train ∈ dom(teteDansVoie) ∩ dom(queueDansVoie)"/>
+        <org.eventb.core.guard name="*" org.eventb.core.label="grd6" org.eventb.core.predicate="queueDansVoie(train) = teteDansVoie(train)"/>
+    </org.eventb.core.event>
+    <org.eventb.core.variable name="B" org.eventb.core.identifier="queueDansVoie"/>
+    <org.eventb.core.invariant name="C" org.eventb.core.label="inv1" org.eventb.core.predicate="queueDansVoie ∈ trains ⇸ VOIES"/>
+    <org.eventb.core.invariant name="D" org.eventb.core.label="inv2" org.eventb.core.predicate="∀ t· t∈ (dom(teteDansVoie) ∩ dom(queueDansVoie)) ∧ teteDansVoie(t) ≠ queueDansVoie(t) ⇒ &#10;&#9;&#9;queueDansVoie(t) ↦ teteDansVoie(t) ∈ Reseau"/>
+    <org.eventb.core.event name="E" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="quitterVoie">
+        <org.eventb.core.guard name="'" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∈ dom(queueDansVoie) "/>
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="train"/>
+        <org.eventb.core.action name=")" org.eventb.core.assignment="queueDansVoie ≔ {train} ⩤ queueDansVoie" org.eventb.core.label="act1"/>
+        <org.eventb.core.guard name="*" org.eventb.core.label="grd2" org.eventb.core.predicate="train ∉ dom(teteDansVoie) ∨ (train ∈ dom(teteDansVoie) ∧ teteDansVoie(train) ≠ queueDansVoie(train))"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="F" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="entrerQueue">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="train"/>
+        <org.eventb.core.guard name="(" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∉ dom(queueDansVoie) "/>
+        <org.eventb.core.action name=")" org.eventb.core.assignment="queueDansVoie(train) ≔ teteDansVoie(train)" org.eventb.core.label="act1"/>
+        <org.eventb.core.guard name="*" org.eventb.core.label="grd2" org.eventb.core.predicate="train ∈ dom(teteDansVoie) "/>
+    </org.eventb.core.event>
+</org.eventb.core.machineFile>

@@ -22,15 +22,15 @@
     <org.eventb.core.psStatus name="mettreEnService/grd10/WD" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psManual="false"/>
     <org.eventb.core.psStatus name="mettreEnService/inv1/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psManual="true"/>
     <org.eventb.core.psStatus name="mettreEnService/inv3/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psManual="true"/>
-    <org.eventb.core.psStatus name="mettreEnService/inv4/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psBroken="true" org.eventb.core.psManual="true"/>
-    <org.eventb.core.psStatus name="mettreEnService/inv5/INV" org.eventb.core.confidence="0" org.eventb.core.poStamp="63" org.eventb.core.psManual="true"/>
+    <org.eventb.core.psStatus name="mettreEnService/inv4/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psManual="true"/>
+    <org.eventb.core.psStatus name="mettreEnService/inv5/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psManual="true"/>
     <org.eventb.core.psStatus name="mettreEnService/inv6/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psManual="false"/>
     <org.eventb.core.psStatus name="mettreEnService/inv7/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psManual="false"/>
     <org.eventb.core.psStatus name="mettreEnService/inv8/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psManual="false"/>
     <org.eventb.core.psStatus name="mettreEnService/inv9/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psManual="false"/>
-    <org.eventb.core.psStatus name="mettreEnService/inv10/INV" org.eventb.core.confidence="0" org.eventb.core.poStamp="63" org.eventb.core.psManual="true"/>
-    <org.eventb.core.psStatus name="mettreEnService/glu1/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psBroken="true" org.eventb.core.psManual="true"/>
-    <org.eventb.core.psStatus name="mettreEnService/glu2/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psBroken="true" org.eventb.core.psManual="true"/>
+    <org.eventb.core.psStatus name="mettreEnService/inv10/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psManual="true"/>
+    <org.eventb.core.psStatus name="mettreEnService/glu1/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psManual="true"/>
+    <org.eventb.core.psStatus name="mettreEnService/glu2/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="63" org.eventb.core.psManual="true"/>
     <org.eventb.core.psStatus name="entrerArret/inv2/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="58" org.eventb.core.psManual="false"/>
     <org.eventb.core.psStatus name="entrerArret/inv5/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="58" org.eventb.core.psManual="false"/>
     <org.eventb.core.psStatus name="entrerArret/glu1/INV" org.eventb.core.confidence="1000" org.eventb.core.poStamp="58" org.eventb.core.psManual="true"/>
